@@ -1,6 +1,7 @@
 package com.example.creatorstore.services;
 
 import com.example.creatorstore.entities.Product;
+import com.example.creatorstore.exceptions.ProductNotFoundException;
 import com.example.creatorstore.repositories.ProductRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +22,7 @@ public class ProductService {
     }
 
     public Product updateProduct(Long id,Product product) {
-       Product existProduct =  productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found" + id));
+       Product existProduct =  productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
        existProduct.setName(product.getName());
        existProduct.setCategory(product.getCategory());
        existProduct.setPrice(product.getPrice());
@@ -36,11 +37,12 @@ public class ProductService {
     }
 
     public Product getProductById( Long id) {
-        return productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found" + id));
+        return productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProductById(Long id) {
-        productRepository.deleteById(id);
+        Product product = getProductById(id);
+        productRepository.delete(product);
     }
 }
 

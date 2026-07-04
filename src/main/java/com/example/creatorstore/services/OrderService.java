@@ -5,6 +5,8 @@ import com.example.creatorstore.dto.OrderRequest;
 import com.example.creatorstore.entities.Order;
 import com.example.creatorstore.entities.OrderItem;
 import com.example.creatorstore.entities.Product;
+import com.example.creatorstore.exceptions.OrderNotFoundException;
+import com.example.creatorstore.exceptions.ProductNotFoundException;
 import com.example.creatorstore.repositories.OrderRepository;
 import com.example.creatorstore.repositories.ProductRepository;
 import jakarta.transaction.Transactional;
@@ -31,7 +33,7 @@ public class OrderService {
         order.setStatus("Pending");
 
         for(OrderItemRequest orderItemRequest : orderRequest.getItems()) {
-            Product product = productRepository.findById(orderItemRequest.getProductId()).orElseThrow(() -> new RuntimeException("Product not found"));
+            Product product = productRepository.findById(orderItemRequest.getProductId()).orElseThrow(() -> new ProductNotFoundException(orderItemRequest.getProductId()));
 
             //stock check
             if(product.getStockQuantity() < orderItemRequest.getQuantity()) {
@@ -69,7 +71,7 @@ public class OrderService {
     @Transactional
     public  void cancelOrder(Long id) {
         //fetching existing order
-        Order existOrder = orderRepository.findById(id).orElseThrow(()->new RuntimeException("OrderId not found"+id));
+        Order existOrder = orderRepository.findById(id).orElseThrow(()->new OrderNotFoundException(id));
 
         //updating stock of the product
         for(OrderItem item : existOrder.getOrderItems()) {
@@ -86,6 +88,6 @@ public class OrderService {
     }
 
     public Order getOrderById(Long id) {
-        return orderRepository.findById(id).orElseThrow(()->new RuntimeException("OrderId not found"+id));
+        return orderRepository.findById(id).orElseThrow(()->new OrderNotFoundException(id));
     }
 }

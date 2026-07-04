@@ -19,6 +19,20 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "id=" + id +
+                ", customerName='" + customerName + '\'' +
+                ", customerEmail='" + customerEmail + '\'' +
+                ", status='" + status + '\'' +
+                ", totalPrice=" + totalPrice +
+                ", orderItems=" + orderItems +
+                ", createdAt=" + createdAt +
+                '}';
+    }
+
     @Column(name = "customer_name", nullable = false)
     private String customerName;
     @Column(name = "customer_email", nullable = false)

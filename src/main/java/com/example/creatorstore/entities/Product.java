@@ -27,6 +27,19 @@ public class Product {
     @Column(nullable = false)
     private BigDecimal price;
 
+    @Override
+    public String toString() {
+        return "Product{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", category='" + category + '\'' +
+                ", price=" + price +
+                ", stockQuantity=" + stockQuantity +
+                ", orderItems=" + orderItems +
+                '}';
+    }
+
     @Column(name = "stock_quantity",nullable = false)
     private Integer stockQuantity;
 
